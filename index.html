@@ -74,8 +74,8 @@ input{position:absolute;opacity:0;width:1px;height:1px}:focus-visible,input:focu
 <h3>자가용</h3><ol><li><b>SK허브블루 지하주차장</b>서울 강남구 학동로 342<br>2시간 무료</li><li><b>주차 후 셔틀버스 이용</b>강남구청역 2번 출구에서 탑승, 약 2분</li></ol><a class="b" style="margin-top:14px" target="_blank" rel="noopener" href="https://map.naver.com/p/search/SK%ED%97%88%EB%B8%8C%EB%B8%94%EB%A3%A8%20%ED%95%99%EB%8F%99%EB%A1%9C%20342">주차장 지도 보기</a><p class="nt">주차 공간이 한정되어 있어<br>대중교통 이용을 부탁드립니다.</p></section>
 <section><p class="sc">Information</p><p class="ko" style="margin:0 0 14px">안내</p><ol><li><b>도착 시간</b>토요일 오후 교통 혼잡이 예상되어<br>2시 30분까지 도착을 권해드립니다.</li><li><b>ATM</b>예식장 내에 있습니다.</li></ol></section>
 <section class="photo end"><img src="img/kiss.jpg" width="1000" height="1475" loading="lazy" alt="신부의 손에 입 맞추는 신랑"><p>5월의 첫날,<br>반갑게 인사드리겠습니다.</p></section>
-<section class="deco" id="acc" hidden><h2 style="font-size:26px">마음 전하실 곳</h2></section>
 <section class="deco"><h2 style="font-size:26px">소식 전하기</h2><button class="b" id="kk" hidden>카카오톡으로 보내기</button><button class="b" id="lk">청첩장 링크 복사하기</button></section>
+<section class="deco" id="acc" hidden><h2 style="font-size:26px">마음 전하실 곳</h2></section>
 <p style="margin:0;padding:18px 20px 84px;text-align:center;font-size:13px;line-height:1.7">음악: 엘가 ‘사랑의 인사’<br>연주 Emanuel Salvador, Pau Casan<br><a style="color:inherit" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Edward_Elgar_-_Salut_d%27amour,_Op._12_-_Emanuel_Salvador_and_Pau_Casan_(2011).ogg">출처</a> · <a style="color:inherit" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/deed.ko">CC BY 3.0</a></p></main><button class="b" id="pl">노래 켜기</button><audio id="au" src="song.mp3" preload="none" loop></audio>
 <script src="account.js"></script>
 <script>{
@@ -84,8 +84,11 @@ $('dd').textContent=d>0?`결혼식까지 ${d}일 남았습니다`:d===0?'오늘 
 $('wk').innerHTML=[...'일월화수목금토'].map(x=>`<span>${x}</span>`).join('')+[25,26,27,28,29,30].map(x=>`<span>${x}</span>`).join('')+'<span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#c5d67c" d="M24 43C4 30 2 20 4 13C8 3 20 4 24 12C28 4 40 3 44 13C46 20 44 30 24 43Z"/></svg><b>1</b></span>';
 const play=()=>au.play().catch(()=>{});
 au.onplay=()=>$('pl').textContent='노래 끄기';au.onpause=()=>$('pl').textContent='노래 켜기';
-$('pl').onclick=()=>au.paused?play():au.pause();
-$('seal').onclick=()=>{const o=$('env').classList.toggle('open');$('seal').setAttribute('aria-label',o?'봉투 닫기':'봉투 열기');if(o){if(au.src)play();setTimeout(()=>$('pic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),900)}};
+let off=false,bg=false;$('pl').onclick=()=>{off=!au.paused;off?au.pause():play()};
+const auto=()=>{const ev=['pointerup','touchend','click','keydown'],go=e=>{if(e.target.closest&&e.target.closest('#pl'))return stop();if(!off)au.play().then(stop,()=>{})},stop=()=>ev.forEach(x=>removeEventListener(x,go,true));au.play().catch(()=>{if(au.paused)ev.forEach(x=>addEventListener(x,go,true))})};
+auto();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bg=!au.paused;au.pause()}else if(bg&&!off)play()});
+$('seal').onclick=()=>{const o=$('env').classList.toggle('open');$('seal').setAttribute('aria-label',o?'봉투 닫기':'봉투 열기');if(o){if(au.src&&!off)play();setTimeout(()=>$('pic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),900)}};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText('서울 강남구 언주로126길 23');$('cp').textContent='복사했어요'}catch{$('cp').textContent='위 주소를 길게 눌러 복사해 주세요'}setTimeout(()=>$('cp').textContent='주소 복사하기',2500)};
 const T=$('trip');
 const N=124,cl=x=>Math.max(0,Math.min(1,x)),im=[],cv=$('cv'),cx=cv.getContext('2d');
@@ -99,7 +102,7 @@ let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;dr
 let run=0;const stop=()=>{run=0;$('go').textContent='자동 재생'};for(const e of ['wheel','touchmove','keydown'])addEventListener(e,()=>run&&stop(),{passive:true});
 $('go').onclick=()=>{if(run)return stop();const top=T.getBoundingClientRect().top+scrollY,len=T.offsetHeight-innerHeight;let f=cl((scrollY-top)/len);if(f>.97)f=0;const id=run=performance.now();$('go').textContent='멈추기';const go=n=>{if(run!==id)return;const z=Math.min(1,f+Math.max(0,n-id)/18000);scrollTo({top:top+len*z,behavior:'instant'});z<1?requestAnimationFrame(go):stop()};requestAnimationFrame(go)};
 const S={"key": "", "base": "https://yunyong-hyewon.github.io/", "title": "천윤용 ♥ 장혜원 결혼식에 초대합니다", "desc": "2027년 5월 1일 토요일 오후 3시\n빌라드지디 논현"};
-for(const a of typeof ACCOUNTS==='undefined'?[]:ACCOUNTS)if(a.bank&&a.number){const d=document.createElement('details'),m=document.createElement('summary'),p=document.createElement('p'),b=document.createElement('button');m.textContent=a.side;p.textContent=`${a.bank} ${a.number} ${a.name}`;b.className='b';b.textContent='계좌번호 복사';b.onclick=async()=>{try{await navigator.clipboard.writeText(`${a.bank} ${a.number}`);b.textContent='복사했습니다'}catch{b.textContent='번호를 길게 눌러 복사'}setTimeout(()=>b.textContent='계좌번호 복사',2500)};d.append(m,p,b);$('acc').append(d);$('acc').hidden=false}
+for(const a of typeof ACCOUNTS==='undefined'?[]:[...ACCOUNTS].sort((x,y)=>(y.side==='신랑측')-(x.side==='신랑측')))if(a.bank&&a.number){const d=document.createElement('details'),m=document.createElement('summary'),p=document.createElement('p'),b=document.createElement('button');m.textContent=a.side+' 계좌번호';p.textContent=`${a.bank} ${a.number} ${a.name}`;b.className='b';b.textContent='계좌번호 복사';b.onclick=async()=>{try{await navigator.clipboard.writeText(`${a.bank} ${a.number}`);b.textContent='복사했습니다'}catch{b.textContent='번호를 길게 눌러 복사'}setTimeout(()=>b.textContent='계좌번호 복사',2500)};d.append(m,p,b);$('acc').append(d);$('acc').hidden=false}
 $('lk').onclick=async()=>{try{await navigator.clipboard.writeText(S.base);$('lk').textContent='복사했어요'}catch{$('lk').textContent='주소창의 링크를 복사해 주세요'}setTimeout(()=>$('lk').textContent='청첩장 링크 복사하기',2500)};
 if(S.key){const k=document.createElement('script');k.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';k.crossOrigin='anonymous';k.onload=()=>{Kakao.init(S.key);$('kk').hidden=false};document.head.append(k)}
 const to=u=>({mobileWebUrl:u,webUrl:u});
