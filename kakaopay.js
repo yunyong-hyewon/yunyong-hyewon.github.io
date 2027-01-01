@@ -3,7 +3,7 @@
 
 // 천윤용
 const PAY_GROOM = `
-
+https://qr.kakaopay.com/281006011160340490006519
 `;
 // 장혜원
 const PAY_BRIDE = `
