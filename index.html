@@ -86,7 +86,7 @@ input{position:absolute;opacity:0;width:1px;height:1px}:focus-visible,input:focu
 <script src="account.js"></script><script src="parents.js"></script><script src="kakaopay.js"></script>
 <script>{
 const $=i=>document.getElementById(i),au=$('au'),n=new Date(),d=Math.round((new Date(2027,4,1)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-$('dd').textContent=d>=0?'햇살 좋은 5월, 두 사람의 꽃길이 시작됩니다':'함께해 주셔서 감사합니다';
+$('dd').textContent=d>0?`윤용 ♥ 혜원, ${d}일 뒤 결혼합니다`:d===0?'윤용 ♥ 혜원, 오늘 결혼합니다':'함께해 주셔서 감사합니다';
 $('wk').innerHTML=[...'일월화수목금토'].map(x=>`<span class="wd">${x}</span>`).join('')+'<span></span>'.repeat(6)+'<span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#c5d67c" d="M24 43C4 30 2 20 4 13C8 3 20 4 24 12C28 4 40 3 44 13C46 20 44 30 24 43Z"/></svg><b>1</b></span>'+Array.from({length:30},(_,i)=>`<span>${i+2}</span>`).join('');
 const play=()=>au.play().catch(()=>{});
 const pl=(e,t)=>{$('pl').textContent=e;$('pl').setAttribute('aria-label',t)};au.onplay=()=>pl('🔊','노래 끄기');au.onpause=()=>pl('🔇','노래 켜기');
