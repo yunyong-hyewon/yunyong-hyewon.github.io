@@ -33,7 +33,7 @@ p,h1,h2,h3{margin:0;font-weight:400}section{padding:58px 24px}
 .fr{position:relative;max-width:330px;margin:auto;padding:84px 40px 78px}.fr>svg{position:absolute;inset:0;width:100%;height:100%}.fr>*:not(svg){position:relative}
 .nm{font-size:36px;line-height:1.35}.dt{font-size:34px;line-height:1.4;margin-top:22px}
 .say+.say{margin-top:22px}.fam{margin-top:30px}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);margin:6px 0 20px}.wk span{height:48px;display:grid;place-items:center;position:relative}.wk svg{position:absolute;width:48px;height:48px;z-index:0}.wk b{position:relative;color:#2f3818}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);margin:6px 0 20px}.wk span{height:48px;display:grid;place-items:center;position:relative}.wk .wd{font-weight:700;height:40px}.wk svg{position:absolute;width:48px;height:48px;z-index:0}.wk b{position:relative;color:#2f3818}
 .arch{width:220px}.b{display:grid;place-items:center;min-height:50px;padding:6px 12px;border:1.5px solid var(--c);border-radius:8px;background:none;color:var(--c);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.btns button{grid-column:1/-1;background:var(--c);color:var(--do)}
 .tl{position:relative;height:600px;max-width:360px;margin:10px auto 0}.tl>svg{position:absolute;inset:0;width:100%;height:100%}.tl div{position:absolute;width:150px;line-height:1.5}.tl div svg{width:66px;height:66px}.tl b{display:block;font-size:20px}
@@ -81,7 +81,7 @@ input{position:absolute;opacity:0;width:1px;height:1px}:focus-visible,input:focu
 <script>{
 const $=i=>document.getElementById(i),au=$('au'),n=new Date(),d=Math.round((new Date(2027,4,1)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
 $('dd').textContent=d>0?`결혼식까지 ${d}일 남았습니다`:d===0?'오늘 결혼합니다':'함께해 주셔서 감사합니다';
-$('wk').innerHTML=[...'일월화수목금토'].map(x=>`<span>${x}</span>`).join('')+[25,26,27,28,29,30].map(x=>`<span>${x}</span>`).join('')+'<span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#c5d67c" d="M24 43C4 30 2 20 4 13C8 3 20 4 24 12C28 4 40 3 44 13C46 20 44 30 24 43Z"/></svg><b>1</b></span>';
+$('wk').innerHTML=[...'일월화수목금토'].map(x=>`<span class="wd">${x}</span>`).join('')+'<span></span>'.repeat(6)+'<span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#c5d67c" d="M24 43C4 30 2 20 4 13C8 3 20 4 24 12C28 4 40 3 44 13C46 20 44 30 24 43Z"/></svg><b>1</b></span>'+Array.from({length:30},(_,i)=>`<span>${i+2}</span>`).join('');
 const play=()=>au.play().catch(()=>{});
 au.onplay=()=>$('pl').textContent='노래 끄기';au.onpause=()=>$('pl').textContent='노래 켜기';
 let off=false,bg=false;$('pl').onclick=()=>{off=!au.paused;off?au.pause():play()};
