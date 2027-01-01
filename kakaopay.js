@@ -7,7 +7,7 @@ const PAY_GROOM = `
 `;
 // 장혜원
 const PAY_BRIDE = `
-
+https://qr.kakaopay.com/281006011000047517152030
 `;
 
 // 여기부터는 고치지 않아도 됩니다.
