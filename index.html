@@ -120,7 +120,7 @@ $('seal').onclick=()=>{const o=$('env').classList.toggle('open');$('seal').setAt
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText('서울 강남구 언주로126길 23');$('cp').textContent='복사했어요'}catch{$('cp').textContent='위 주소를 길게 눌러 복사해 주세요'}setTimeout(()=>$('cp').textContent='주소 복사하기',2500)};
 const T=$('trip');
 const N=124,cl=x=>Math.max(0,Math.min(1,x)),im=[],cv=$('cv'),cx=cv.getContext('2d');
-const C=[[0,'7호선 강남구청역','화면을 내리면 이동합니다.'],[9,'2번 출구','2번 출구 표지를 따라 나옵니다.'],[36,'20m 직진','버스 승강장 방향으로 걷습니다.'],[56,'셔틀버스 탑승','승강장 옆 노란색 버스, 10분 간격'],[78,'셔틀버스 이동','빌라드지디 논현행'],[100,'빌라드지디 논현 도착','와주셔서 감사합니다.']];
+const C=[[0,'7호선 강남구청역','화면을 내리면 이동합니다.'],[9,'2번 출구','2번 출구 표지를 따라 나옵니다.'],[36,'20m 직진','버스 승강장 방향으로 걷습니다.'],[56,'셔틀버스 탑승','승강장 옆 노란색 버스, 10분 간격'],[78,'셔틀버스 이동','빌라드지디 논현 식장행'],[100,'빌라드지디 논현 도착','와주셔서 감사합니다.']];
 let shown=-1;const draw=()=>{const b=T.getBoundingClientRect(),p=cl(-b.top/(b.height-innerHeight)),f=Math.round(p*(N-1)),c=C.findLast(q=>f>=q[0]);
 let best=-1;for(let d=0;d<N&&best<0;d++)best=im[f-d]?.ok?f-d:im[f+d]?.ok?f+d:-1;if(best>=0&&best!==shown){cx.drawImage(im[best],0,0,720,1440);shown=best}
 if($('ct').textContent!==c[1])$('ct').textContent=c[1];$('cx').textContent=c[2];$('cb').style.width=p*100+'%'};
